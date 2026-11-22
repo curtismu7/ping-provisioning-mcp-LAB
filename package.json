@@ -1,0 +1,12 @@
+{
+  "name": "ping-provisioning-mcp-lab",
+  "version": "0.1.0",
+  "description": "MCP server exposing the ping-postman-packages flows as agent-callable tools: PingFederate admin config, CIBA run, stolen-token replay, MCP auth conformance.",
+  "type": "module",
+  "engines": { "node": ">=26" },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test": "node --test test/"
+  },
+  "license": "MIT"
+}

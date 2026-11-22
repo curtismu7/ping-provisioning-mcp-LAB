@@ -1,0 +1,20 @@
+services:
+  ping-provisioning-mcp:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: ping-provisioning-mcp-lab
+    container_name: ping-provisioning-mcp
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7910:7910"
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      PPMCP_PORT: "7910"
+      # PingFederate admin (pf_admin_* tools). Set real values in ../.env, never here.
+      PINGFEDERATE_ADMIN_API_BASE: ${PINGFEDERATE_ADMIN_API_BASE:-https://local.ping-devops.com:9999/pf-admin-api/v1}
+      PINGFEDERATE_ADMIN_USER: ${PINGFEDERATE_ADMIN_USER:-Administrator}
+      PINGFEDERATE_ADMIN_PASSWORD: ${PINGFEDERATE_ADMIN_PASSWORD:-}
+      PINGFEDERATE_ADMIN_TLS_INSECURE: ${PINGFEDERATE_ADMIN_TLS_INSECURE:-1}
